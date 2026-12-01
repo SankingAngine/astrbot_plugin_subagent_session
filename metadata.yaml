@@ -1,0 +1,7 @@
+name: astrbot_plugin_subagent_session
+display_name: SubAgent Session Keeper
+desc: 让子代理在同一会话内持续复用工作上下文。v1.1.0 支持磁盘持久化（重启不丢失）。v1.2.0 新增任务状态机、主Agent工具没收模式——可选没收主Agent所有原生工具仅保留transfer_to_*，强制通过子代理执行所有任务。
+version: v1.2.0
+author: SankingAngine
+repo: https://github.com/SankingAngine/astrbot_plugin_subagent_session
+astrbot_version: ">=4.16,<5"

@@ -1,0 +1,62 @@
+{
+  "subagent_session": {
+    "title": "子代理会话持久化",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "title": "启用",
+        "description": "是否启用子代理会话上下文复用",
+        "default": true
+      },
+      "max_stored_turns": {
+        "type": "int",
+        "title": "最大存储轮数",
+        "description": "每个子代理最多保留多少轮对话历史。设为0保留全部，但可能影响推理质量。",
+        "default": 10
+      },
+      "session_timeout_minutes": {
+        "type": "int",
+        "title": "会话过期时间（分钟）",
+        "description": "子代理上下文在无活动多久后自动清除。默认60分钟（1小时）。设为0永不超时。",
+        "default": 60
+      },
+      "prune_threshold_tokens": {
+        "type": "int",
+        "title": "上下文修剪阈值（token）",
+        "description": "当存储的上下文超过此 token 数时自动从旧消息开始修剪。0 表示不限制。",
+        "default": 8000
+      },
+      "persist_to_disk": {
+        "type": "bool",
+        "title": "磁盘持久化",
+        "description": "是否将上下文保存到磁盘（JSON文件）。启用后重启AstrBot不会丢失子代理上下文。存储路径：data/subagent_sessions/sessions/",
+        "default": true
+      },
+      "task_tracking": {
+        "type": "bool",
+        "title": "任务状态追踪（v1.2.0）",
+        "description": "是否启用子代理任务状态机。开启后每次调用子代理都会记录任务状态（pending→running→completed/failed）。会话中断时未完成任务会被检测并在下次子代理调用时警告主 Agent。",
+        "default": true
+      },
+      "strip_main_agent_tools": {
+        "type": "bool",
+        "title": "没收主Agent工具（v1.2.0）",
+        "description": "启用后主Agent仅保留transfer_to_*工具（用于调度子代理），所有原生工具（shell、web_search、文件读写等）全部移除。主Agent将只能通过transfer_to_researcher/transfer_to_engineer把任务交给子代理执行。",
+        "default": false
+      },
+      "compact_on_prune": {
+        "type": "bool",
+        "title": "修剪时压缩（待实现）",
+        "description": "当上下文过长被修剪时，是否让 LLM 生成压缩摘要保留在子代理上下文中，代替直接丢弃。当前版本暂未实现。",
+        "default": false
+      },
+      "debug_log": {
+        "type": "bool",
+        "title": "调试日志",
+        "description": "是否输出详细调试日志（注入/存储/过期/任务追踪等）",
+        "default": false
+      }
+    }
+  }
+}
